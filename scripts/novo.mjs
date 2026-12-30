@@ -1,13 +1,13 @@
-import { mkdirSync, writeFileSync } from "node:fs"
+import { mkdirSync, writeFileSync } from "node:fs";
 
-const name = process.argv[2]
+const name = process.argv[2];
 if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(name ?? "")) {
-  throw new Error("Uso: npm run novo -- meu-cartao")
+  throw new Error("Uso: npm run novo -- meu-cartao");
 }
 const pascal = name
   .split("-")
   .map((p) => p[0].toUpperCase() + p.slice(1))
-  .join("")
+  .join("");
 
 const code = `interface ${pascal}Props {
   title: string
@@ -16,7 +16,7 @@ const code = `interface ${pascal}Props {
 export function ${pascal}({ title }: ${pascal}Props) {
   return <div>{title}</div>
 }
-`
+`;
 
-mkdirSync("components", { recursive: true })
-writeFileSync(`components/${name}.tsx`, code, { flag: "wx" })
+mkdirSync("components", { recursive: true });
+writeFileSync(`components/${name}.tsx`, code, { flag: "wx" });
